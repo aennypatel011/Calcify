@@ -15,7 +15,7 @@ class Pal {
   final St style;
   final bool dark;
   final Color bg1, bg2, key, text, muted, accent, op;
-  const Pal(this.name, this.style, this.dark, int a, int b, int c, int d, int e,
+  Pal(this.name, this.style, this.dark, int a, int b, int c, int d, int e,
       int f, int g)
       : bg1 = Color(a),
         bg2 = Color(b),
@@ -36,7 +36,7 @@ class Pal {
 }
 
 // 24 themes: 6 Solid, 6 Gradient, 6 Glass, 6 Neumorphic (dark + light dono).
-const pals = <Pal>[
+final pals = <Pal>[
   // ---- Solid ----
   Pal('Classic Black', St.solid, true, 0xFF000000, 0xFF000000, 0xFF222226,
       0xFFFFFFFF, 0xFF8E8E93, 0xFFFF9F0A, 0xFFFF9F0A),
