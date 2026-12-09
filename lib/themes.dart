@@ -14,16 +14,17 @@ class Pal {
   final String name;
   final St style;
   final bool dark;
-  final Color bg1, bg2, key, text, muted, accent, op;
-  const Pal(this.name, this.style, this.dark, int a, int b, int c, int d, int e,
-      int f, int g)
-      : bg1 = Color(a),
-        bg2 = Color(b),
-        key = Color(c),
-        text = Color(d),
-        muted = Color(e),
-        accent = Color(f),
-        op = Color(g);
+  final int _bg1, _bg2, _key, _text, _muted, _accent, _op;
+  const Pal(this.name, this.style, this.dark, this._bg1, this._bg2, this._key,
+      this._text, this._muted, this._accent, this._op);
+
+  Color get bg1 => Color(_bg1);
+  Color get bg2 => Color(_bg2);
+  Color get key => Color(_key);
+  Color get text => Color(_text);
+  Color get muted => Color(_muted);
+  Color get accent => Color(_accent);
+  Color get op => Color(_op);
 
   Color get hi => Color.lerp(bg1, Colors.white, dark ? 0.07 : 0.8)!;
   Color get lo => Color.lerp(bg1, Colors.black, dark ? 0.5 : 0.2)!;
