@@ -27,13 +27,18 @@ jobs:
           flutter pub add shared_preferences
           sed -i 's/android:label="novacalc"/android:label="NovaCalc"/' android/app/src/main/AndroidManifest.xml
 
-      # App icon: ready-made launcher icons (android_res/) seedha res me copy.
-      # Package pe depend nahi, isliye silently fail nahi hota.
+      # App icon: PNG files android_res/ se copy hoti hain. XML files yahin
+      # generate hoti hain (upload me kharab hone ka darr nahi).
       - name: Install app icon
         run: |
+          rm -rf android_res/values android_res/mipmap-anydpi-v26
           cp -r android_res/. android/app/src/main/res/
-          grep -q 'android:icon="@mipmap/ic_launcher"' android/app/src/main/AndroidManifest.xml
-          ls android/app/src/main/res/mipmap-anydpi-v26
+          R=android/app/src/main/res
+          mkdir -p $R/mipmap-anydpi-v26 $R/values
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources>' '    <color name="nova_icon_bg">#0A0B14</color>' '</resources>' > $R/values/nova_icon_colors.xml
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">' '    <background android:drawable="@color/nova_icon_bg"/>' '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>' '</adaptive-icon>' > $R/mipmap-anydpi-v26/ic_launcher.xml
+          cat $R/values/nova_icon_colors.xml
+          ls $R/mipmap-xxxhdpi
 
       - name: Build APK
         run: flutter build apk --release
